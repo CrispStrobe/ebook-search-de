@@ -1,0 +1,13 @@
+node_modules/
+dist/
+public/downloads/
+.vercel/
+.DS_Store
+*.log
+*.zip
+.env
+.env.*
+!.env.example
+
+# Preview/deployment machinery is local to the hosted preview.
+.openai/*.local.json

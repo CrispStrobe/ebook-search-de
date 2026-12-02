@@ -1,0 +1,17 @@
+{
+  "name": "kindle-finder-de",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A portable, browser-only Amazon.de Kindle search URL builder.",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "preview": "node scripts/serve.mjs --dir dist",
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "source:zip": "node scripts/package.mjs"
+  }
+}
