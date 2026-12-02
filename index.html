@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eff4f4">
+  <meta name="description" content="Build, save, and share ebook search links for the German storefront.">
+  <title>Ebook Search for Amazon.de</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="stylesheet" href="./assets/styles.css">
+  <script type="module" src="./assets/app.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#search-form">Skip to search</a>
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5c-3-2-7-2-10-1v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 1Z"/><path d="M12 5v15"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="7.2"/><path d="m16.1 16.1 4.5 4.5"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4Z"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h7m6 0h3M4 12h2m6 0h8M4 18h10m6 0h0"/><circle cx="14" cy="6" r="3"/><circle cx="9" cy="12" r="3"/><circle cx="17" cy="18" r="3"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="m10 14 4-4m-6 6-2 2a4.24 4.24 0 0 1-6-6l4-4a4.24 4.24 0 0 1 6 0m4 8a4.24 4.24 0 0 0 6 0l4-4a4.24 4.24 0 0 0-6-6l-2 2" transform="translate(2 0) scale(.85 1)"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 17V3M7 8l5-5 5 5M4 16v5h16v-5"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 9"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5Z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.1"/></symbol>
+  </defs></svg>
+
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Ebook Search home"><span class="brand-mark"><svg class="icon"><use href="#i-book"/></svg></span><span>Ebook<span class="brand-light"> Search</span></span></a>
+    <div class="store-badge"><span class="flag" aria-hidden="true"></span> amazon.de</div>
+    <nav class="header-actions" aria-label="Main navigation"><a href="#saved-searches" class="header-saved"><svg class="icon"><use href="#i-save"/></svg>Saved <span id="saved-count" class="count-badge">0</span></a><button type="button" class="text-button" id="about-button">How it works</button></nav>
+  </header>
+
+  <main class="page-shell">
+    <section class="intro" aria-labelledby="page-title">
+      <div><p class="eyebrow">GOOD BOOKS. BETTER SEARCHES.</p><h1 id="page-title">Your next read is <span>out there.</span></h1><p class="intro-description">A little more specific. A lot more discoverable.<br class="mobile-break"> Build your Kindle search, then explore on Amazon.de.</p></div>
+      <div class="intro-art" aria-hidden="true"><div class="art-halo"></div><div class="little-book book-green"><span>ONE<br>MORE<br>CHAPTER.</span><i></i></div><div class="little-book book-orange"><span>THE NEXT<br>GREAT<br>READ</span><i></i></div><span class="art-star star-one">✦</span><span class="art-star star-two">✧</span></div>
+    </section>
+
+    <div id="notice" class="notice" role="status" hidden></div>
+    <div class="workspace">
+      <aside class="category-panel panel" aria-label="Category browser">
+        <div class="panel-heading"><h2>Browse categories</h2><span id="category-count" class="subtle-count"></span></div>
+        <div class="category-search-wrap"><svg class="icon"><use href="#i-search"/></svg><input id="category-search" type="search" placeholder="Find a genre…" aria-label="Filter categories" autocomplete="off"></div>
+        <div class="category-tabs" role="group" aria-label="Category branches"><button type="button" class="active" data-category-group="store" aria-pressed="true">Store categories</button><button type="button" data-category-group="english" aria-pressed="false">English branch</button></div>
+        <div id="category-tree" class="category-tree"></div>
+        <div class="category-footnote"><svg class="icon"><use href="#i-info"/></svg><span>Archived category map. <button type="button" class="inline-button" id="category-help">About these categories</button></span></div>
+      </aside>
+
+      <section class="search-panel panel" aria-labelledby="search-heading">
+        <div class="form-heading"><div><p class="eyebrow">MAKE IT YOURS</p><h2 id="search-heading">Build your search</h2></div><button type="button" class="quiet-button" id="import-button"><svg class="icon"><use href="#i-link"/></svg>Import Amazon link</button></div>
+        <form id="search-form" novalidate>
+          <fieldset class="catalog-fieldset"><legend>Where would you like to look?</legend><div class="catalog-options">
+            <label class="catalog-option"><input type="radio" name="catalog" value="ku" checked><span class="catalog-choice"><svg class="icon"><use href="#i-book"/></svg><strong>Kindle+</strong><small>Included in subscription</small></span></label>
+            <label class="catalog-option"><input type="radio" name="catalog" value="free"><span class="catalog-choice"><span class="euro-icon" aria-hidden="true">€</span><strong>Free ebooks</strong><small>€0 purchase price</small></span></label>
+            <label class="catalog-option"><input type="radio" name="catalog" value="all"><span class="catalog-choice"><svg class="icon"><use href="#i-search"/></svg><strong>All Kindle</strong><small>The whole store</small></span></label>
+          </div></fieldset>
+          <div class="field keyword-field"><label for="keywords">What are you looking for?</label><div class="input-icon"><svg class="icon"><use href="#i-search"/></svg><input type="search" id="keywords" name="keywords" placeholder="A subject, a story, a world to get lost in…" maxlength="500" autocomplete="off"></div><span class="field-hint">Keywords are passed directly to Amazon’s search.</span></div>
+          <div class="field-grid"><div class="field"><label for="author">Author</label><input id="author" name="author" placeholder="e.g. Will Wight" maxlength="200" autocomplete="off"></div><div class="field"><label for="language">Book language</label><select id="language" name="language"><option value="">Any language</option><option value="English">English</option><option value="German">German / Deutsch</option><option value="French">French / Français</option><option value="Spanish">Spanish / Español</option><option value="Italian">Italian / Italiano</option><option value="Portuguese">Portuguese / Português</option><option value="Dutch">Dutch / Nederlands</option><option value="Japanese">Japanese / 日本語</option><option value="Chinese">Chinese / 中文</option><option value="Russian">Russian / Русский</option></select></div></div>
+          <div class="selected-category"><svg class="icon"><use href="#i-book"/></svg><div><span class="mini-label">SELECTED CATEGORY</span><span id="selected-category-name">All Kindle ebooks</span><span id="category-breadcrumb" class="field-hint"></span></div><button type="button" class="icon-button" id="clear-category" aria-label="Clear selected category" hidden><svg class="icon"><use href="#i-close"/></svg></button></div>
+
+          <details id="more-filters" class="filter-details"><summary><svg class="icon"><use href="#i-sliders"/></svg><span><strong>More filters</strong><small>Title, series, publisher, ratings & dates</small></span><span id="advanced-count" class="count-badge" hidden>0</span><svg class="icon detail-chevron"><use href="#i-chevron"/></svg></summary><div class="details-content">
+            <div class="field-grid"><div class="field"><label for="title">Book title</label><input id="title" name="title" placeholder="e.g. Unsouled" maxlength="200"></div><div class="field"><label for="series">Series</label><input id="series" name="series" placeholder="e.g. Cradle" maxlength="200"></div></div>
+            <div class="field-grid"><div class="field"><label for="publisher">Publisher</label><input id="publisher" name="publisher" placeholder="Any publisher" maxlength="200"></div><div class="field"><label for="rating">Minimum rating</label><select id="rating" name="rating"><option value="">Any rating</option><option value="4">4 stars & up</option><option value="3">3 stars & up</option><option value="2">2 stars & up</option><option value="1">1 star & up</option></select></div></div>
+            <div class="field-grid"><div class="field"><label for="publication-rule">Publication date</label><select id="publication-rule"><option value="">Any date</option><option value="after">After a month</option><option value="before">Before a month</option></select></div><div class="field"><label for="publication-month">Month & year</label><input id="publication-month" type="month" min="1500-01" max="2100-12" disabled></div></div>
+            <fieldset class="price-fieldset"><legend>Purchase price <span class="optional">(EUR)</span></legend><div class="field-grid"><div class="field"><label for="priceMin" class="sub-label">Minimum</label><input id="priceMin" name="priceMin" inputmode="decimal" placeholder="0.00" maxlength="10"></div><div class="field"><label for="priceMax" class="sub-label">Maximum</label><input id="priceMax" name="priceMax" inputmode="decimal" placeholder="e.g. 9.99" maxlength="10"></div></div><p class="field-hint" id="price-hint">Enter both bounds. Prices refer to buying, including for Kindle+ titles.</p></fieldset>
+            <p class="filter-note">Optional refinements use Amazon’s existing URL parameters; Amazon may ignore or change them.</p>
+          </div></details>
+
+          <details id="custom-options" class="custom-details"><summary>Custom category & imported filters</summary><div class="details-content"><div class="field"><label for="custom-node">Category node ID</label><input id="custom-node" inputmode="numeric" placeholder="e.g. 647907031" maxlength="20"><span class="field-hint">Use a browse node copied from an Amazon.de category link.</span></div><div class="field"><label for="extra-refinements">Additional refinements</label><textarea id="extra-refinements" rows="3" placeholder="p_n_example_browse-bin:123456" spellcheck="false"></textarea><span class="field-hint">One key:value refinement per line. Imported filters appear here.</span></div><div id="imported-parameters"></div><button type="button" class="text-button danger-text" id="clear-imported" hidden>Remove additional filters</button></div></details>
+
+          <div id="form-errors" class="form-errors" role="alert" hidden></div>
+          <div class="form-footer"><button type="button" class="text-button" id="reset-button"><svg class="icon"><use href="#i-reset"/></svg>Reset search</button><span>Made for Amazon.de</span></div>
+        </form>
+      </section>
+
+      <aside class="results-column" aria-label="Generated search">
+        <section class="query-card"><div class="query-eyebrow"><svg class="icon"><use href="#i-spark"/></svg>READY WHEN YOU ARE</div><h2>Your next chapter.</h2><p id="query-description">Ask Amazon to filter for Kindle+ titles.</p><div id="query-chips" class="query-chips"></div><div class="sort-field field"><label for="sort">Sort results by</label><select id="sort"><option value="relevancerank">Relevance</option><option value="date-desc-rank">Newest releases</option><option value="review-rank">Customer reviews</option><option value="featured-rank">Featured</option><option value="price-asc-rank">Price: low to high</option><option value="price-desc-rank">Price: high to low</option></select></div><a id="amazon-link" class="primary-button" href="https://www.amazon.de/s?i=digital-text" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-search"/></svg>Search on Amazon.de</a><p class="query-opening-note">Results open on Amazon in a new tab.</p><div class="query-secondary"><button type="button" id="copy-amazon"><svg class="icon"><use href="#i-copy"/></svg>Copy link</button><button type="button" id="save-search"><svg class="icon"><use href="#i-save"/></svg>Save search</button></div><details class="url-details"><summary>See generated URL<svg class="icon"><use href="#i-chevron"/></svg></summary><code id="url-output"></code><div class="decoded-header">SEARCH PARAMETERS</div><dl id="parameter-list"></dl></details></section>
+        <button type="button" id="share-search" class="share-button"><svg class="icon"><use href="#i-link"/></svg>Copy a shareable search</button>
+        <section class="quick-start"><h3>A good place to start</h3><button type="button" data-preset="fantasy"><span class="preset-symbol">✦</span><span><strong>Fantasy, in English</strong><small>Included with Kindle+</small></span></button><button type="button" data-preset="wight"><span class="preset-symbol">W</span><span><strong>Will Wight</strong><small>The search that started this</small></span></button><button type="button" data-preset="scifi"><span class="preset-symbol">◉</span><span><strong>New science fiction</strong><small>English · newest first</small></span></button><button type="button" data-preset="classics"><span class="preset-symbol">Aa</span><span><strong>Free classics</strong><small>English · €0 to buy</small></span></button></section>
+      </aside>
+    </div>
+
+    <section id="saved-searches" class="saved-section" aria-labelledby="saved-heading"><div class="section-heading"><div><p class="eyebrow">PICK UP WHERE YOU LEFT OFF</p><h2 id="saved-heading">Your saved searches</h2></div><div class="saved-tools"><button type="button" class="quiet-button" id="import-saved"><svg class="icon"><use href="#i-upload"/></svg>Import</button><button type="button" class="quiet-button" id="export-saved"><svg class="icon"><use href="#i-download"/></svg>Export</button><input type="file" id="saved-file" accept="application/json,.json" hidden></div></div><p class="saved-privacy" id="saved-privacy">Saved in this browser. Export a backup to take them with you.</p><div id="saved-list" class="saved-list"></div></section>
+    <footer class="site-footer"><p>An independent search helper with no Amazon affiliation.<br>Kindle+ requests subscription titles. The €0 filter requests a zero purchase price. Check the current offer on Amazon.</p><div><button type="button" class="text-button" id="mapping-info">Filter notes</button><a href="./downloads/kindle-finder-source.zip" id="source-download" download>Download source</a><span>Built to travel. Static & portable.</span></div></footer>
+  </main>
+
+  <dialog id="import-dialog" aria-labelledby="import-heading"><div class="dialog-header"><h2 id="import-heading">Start with an Amazon link</h2><button class="icon-button" type="button" data-close-dialog aria-label="Close import dialog"><svg class="icon"><use href="#i-close"/></svg></button></div><p>Paste a search URL from Amazon.de. Your editable fields will be filled in, and additional search filters will be retained.</p><form id="import-form"><label for="import-url">Amazon.de search URL</label><textarea id="import-url" rows="5" placeholder="https://www.amazon.de/s?i=digital-text&rh=…" required spellcheck="false"></textarea><p id="import-error" class="form-errors" role="alert" hidden></p><div class="dialog-actions"><button type="button" class="quiet-button" data-close-dialog>Cancel</button><button class="solid-button" type="submit">Import search</button></div></form></dialog>
+  <dialog id="save-dialog" aria-labelledby="save-heading"><div class="dialog-header"><h2 id="save-heading">A place on your shelf</h2><button class="icon-button" type="button" data-close-dialog aria-label="Close save dialog"><svg class="icon"><use href="#i-close"/></svg></button></div><form id="save-form"><label for="save-name">Name this search</label><input id="save-name" maxlength="80" required placeholder="e.g. My next fantasy read"><p class="field-hint">Stored in this browser; you can export it any time.</p><div class="dialog-actions"><button type="button" class="quiet-button" data-close-dialog>Cancel</button><button type="submit" class="solid-button">Save search</button></div></form></dialog>
+  <dialog id="about-dialog" class="about-dialog" aria-labelledby="about-heading"><div class="dialog-header"><h2 id="about-heading">A clearer route to your next read.</h2><button class="icon-button" type="button" data-close-dialog aria-label="Close information dialog"><svg class="icon"><use href="#i-close"/></svg></button></div><p>Ebook Search builds an Amazon.de search URL from your choices. Click <strong>Search on Amazon.de</strong> to see Amazon’s current results.</p><div class="about-grid"><section><h3>Choose your shelf</h3><p><strong>Kindle+</strong> uses the Kindle Unlimited eligibility filter. <strong>Free ebooks</strong> requests a €0 purchase price. These are different offers.</p></section><section><h3>Make it specific</h3><p>Combine a category with language, author and keywords. Add title, series, ratings, publication month or purchase price when useful.</p></section><section><h3>Keep a good search</h3><p>Save searches locally, export a JSON backup, or copy a link that reopens these settings. Search details in shared links are visible to recipients.</p></section><section><h3>Check the destination</h3><p>Amazon decides which books match and which are available to your account. This app does not fetch book results, prices or eligibility.</p></section></div><h3>About the filter mappings</h3><p>The Kindle+ filter follows the supplied Amazon.de example. Additional fields follow the observed <a href="https://www.jungle-search.com/DE/kindle" target="_blank" rel="noopener noreferrer">Jungle Search form</a>. Category IDs come from an <a href="https://www.browsenodes.com/amazon.de/browseNodeLookup/530886031.html" target="_blank" rel="noopener noreferrer">archived category map</a>; its coverage is incomplete and IDs may have changed.</p><p>Mappings were inspected on <strong>1 December 2026</strong>. Amazon blocked automated result checks, so the generated links are tested here, but Amazon’s handling of each filter is not live-verified. Import a current Amazon link to retain filters not listed in the form, including Prime Reading refinements.</p><p class="about-local">Saved searches and imported backups are stored in this browser. Opening a search sends its terms and filters to Amazon.de. Anyone with a shared search link can read its settings. GitHub hosts the public site and logs visitor IP addresses for security. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub Privacy Statement</a>.</p><div class="dialog-actions"><button class="solid-button" type="button" data-close-dialog>Back to browsing</button></div></dialog>
+  <div class="mobile-search"><a id="mobile-amazon-link" class="primary-button" href="https://www.amazon.de/s?i=digital-text" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-search"/></svg>Search on Amazon.de</a></div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <noscript><div class="noscript">Enable JavaScript to build search links, or <a href="https://www.amazon.de/s?i=digital-text&amp;rh=n%3A530886031%2Cp_n_feature_nineteen_browse-bin%3A4787284031">browse Kindle+ on Amazon.de</a>.</div></noscript>
+</body>
+</html>
